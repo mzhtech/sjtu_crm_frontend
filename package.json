@@ -7,6 +7,7 @@
     "dev": "vite",
     "type-check": "vue-tsc -b",
     "build": "npm run type-check && vite build",
+    "build:local": "npm run type-check && vite build --mode local",
     "build:dev": "npm run type-check && vite build --mode development",
     "build:prod": "npm run type-check && vite build --mode production",
     "preview": "vite preview"

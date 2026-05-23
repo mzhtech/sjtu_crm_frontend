@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
         resolvers: [ElementPlusResolver()],
       }),
       Components({
-        dts: 'src/types/components.d.ts',
+        dts: false,
         resolvers: [ElementPlusResolver({ importStyle: 'sass' })],
       }),
     ],

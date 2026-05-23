@@ -8,9 +8,11 @@ declare module 'axios' {
 }
 
 export interface ApiResponse<T> {
-  code: number
+  code?: number
+  success?: boolean
   data: T
   message: string
+  timestamp?: string
 }
 
 export type RequestConfig = AxiosRequestConfig
@@ -36,9 +38,9 @@ function isApiResponse<T>(payload: unknown): payload is ApiResponse<T> {
   return (
     typeof payload === 'object' &&
     payload !== null &&
-    'code' in payload &&
     'data' in payload &&
-    'message' in payload
+    'message' in payload &&
+    ('code' in payload || 'success' in payload)
   )
 }
 
@@ -76,7 +78,7 @@ function normalizeResponse<T>(response: AxiosResponse<ApiResponse<T> | T>): T {
   const payload = response.data
 
   if (isApiResponse<T>(payload)) {
-    if (isSuccessCode(payload.code)) {
+    if (payload.success === true || (payload.code !== undefined && isSuccessCode(payload.code))) {
       return payload.data
     }
 
